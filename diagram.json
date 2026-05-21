@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Beiker Martínez Rueda",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": 98.6,
+      "left": -211.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc2",
+      "top": -16.6,
+      "left": -231,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 3.95,
+      "left": -76.8,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 99.95,
+      "left": -76.8,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ntc2:VCC", "esp:3V3.1", "red", [ "h0" ] ],
+    [ "ntc2:OUT", "esp:4", "green", [ "h0" ] ],
+    [ "r1:2", "esp:4", "green", [ "v48", "h8.4" ] ],
+    [ "ntc1:VCC", "esp:3V3.2", "red", [ "h0" ] ],
+    [ "ntc1:OUT", "esp:7", "green", [ "h0" ] ],
+    [ "r2:2", "esp:7", "green", [ "v0" ] ],
+    [ "ntc1:GND", "r2:1", "black", [ "h0" ] ],
+    [ "ntc2:GND", "r1:1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
